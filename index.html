@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>초등 4학년 꺾은선그래프 탐험대</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 상단 헤더 & 미션 진행 바 -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">📈</span>
+        <div class="brand-text">
+          <h1>꺾은선그래프 탐험대</h1>
+          <span class="brand-sub">초등 4학년 2학기 수학</span>
+        </div>
+      </div>
+
+      <nav class="mission-nav" aria-label="학습 단계">
+        <button class="nav-pill active" data-tab="mission1" id="nav-mission1">
+          <span class="pill-num">1</span>
+          <span class="pill-label">개념 퀴즈</span>
+          <span class="pill-status" id="status-mission1">0/5</span>
+        </button>
+        <button class="nav-pill" data-tab="mission2" id="nav-mission2">
+          <span class="pill-num">2</span>
+          <span class="pill-label">물결선 실험</span>
+          <span class="pill-status" id="status-mission2">도전 전</span>
+        </button>
+        <button class="nav-pill" data-tab="mission3" id="nav-mission3">
+          <span class="pill-num">3</span>
+          <span class="pill-label">직접 그리기</span>
+          <span class="pill-status" id="status-mission3">0/2</span>
+        </button>
+        <button class="nav-pill nav-cert" data-tab="complete" id="nav-complete">
+          <span class="pill-num">🏆</span>
+          <span class="pill-label">완료 확인</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- 전체 진행률 표시줄 -->
+    <div class="overall-progress-wrap">
+      <div class="overall-progress-track">
+        <div class="overall-progress-fill" id="overall-progress-fill" style="width: 0%;"></div>
+      </div>
+      <span class="overall-progress-text" id="overall-progress-text">전체 진행률 0% (0 / 3 미션 완료)</span>
+    </div>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="main-content">
+      <!-- ==================== 미션 1: 개념 퀴즈 ==================== -->
+      <section class="tab-panel active" id="panel-mission1">
+        <div class="panel-header">
+          <div>
+            <span class="badge badge-blue">미션 1</span>
+            <h2>꺾은선그래프 개념 퀴즈</h2>
+            <p class="panel-desc">그래프를 잘 살펴보고 알맞은 답을 골라 보세요. 점을 누르면 눈금 보조선이 나타나요!</p>
+          </div>
+          <div class="step-dots" id="quiz-dots" aria-label="문제 번호"></div>
+        </div>
+
+        <div class="mission1-grid">
+          <!-- 왼쪽: 그래프 또는 자료 시각화 -->
+          <div class="card visual-card" id="quiz-visual-card">
+            <div class="card-top-row">
+              <h3 id="quiz-chart-title">그래프</h3>
+              <span class="helper-chip" id="quiz-helper-chip">💡 점을 톡! 눌러 보세요</span>
+            </div>
+            <div class="svg-stage" id="quiz-svg-stage"></div>
+          </div>
+
+          <!-- 오른쪽: 문제 & 보기 -->
+          <div class="card question-card">
+            <div class="q-number" id="quiz-q-num">문제 1 / 5</div>
+            <p class="q-text" id="quiz-q-text"></p>
+
+            <div class="choices-list" id="quiz-choices"></div>
+
+            <div class="feedback-box hidden" id="quiz-feedback"></div>
+
+            <div class="action-row">
+              <button class="btn btn-ghost" id="quiz-hint-btn">💡 힌트 보기</button>
+              <div class="action-right">
+                <button class="btn btn-secondary hidden" id="quiz-prev-btn">이전 문제</button>
+                <button class="btn btn-primary hidden" id="quiz-next-btn">다음 문제 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 미션 2: 물결선 실험실 ==================== -->
+      <section class="tab-panel" id="panel-mission2">
+        <div class="panel-header">
+          <div>
+            <span class="badge badge-purple">미션 2</span>
+            <h2>물결선은 왜 필요할까요?</h2>
+            <p class="panel-desc">물결선 스위치를 켜고 끄며 그래프가 어떻게 달라지는지 직접 비교해 보세요!</p>
+          </div>
+          <div class="experiment-badge" id="wave-exp-badge">1단계: 물결선 스위치 눌러보기</div>
+        </div>
+
+        <div class="mission2-grid">
+          <!-- 왼쪽: 물결선 인터랙티브 실험 그래프 -->
+          <div class="card visual-card">
+            <div class="wave-toolbar">
+              <div>
+                <h3>5개월 동안 민수의 키 변화</h3>
+                <p class="mini-note">3월 136cm · 4월 137cm · 5월 139cm · 6월 140cm · 7월 142cm</p>
+              </div>
+              <div class="wave-toggle-group" role="group" aria-label="물결선 전환">
+                <button class="toggle-btn active" id="btn-wave-off">물결선 끄기 (0부터)</button>
+                <button class="toggle-btn" id="btn-wave-on">~ 물결선 켜기</button>
+              </div>
+            </div>
+
+            <div class="svg-stage" id="wave-svg-stage"></div>
+
+            <div class="wave-compare-banner" id="wave-compare-banner">
+              <span class="banner-emoji">🧐</span>
+              <span id="wave-compare-text">
+                지금은 <strong>0cm부터</strong> 그려져 있어서 아래쪽이 텅 비어 있고, 키가 얼마나 자랐는지 변화가 잘 안 보여요. <strong>‘~ 물결선 켜기’</strong>를 눌러 보세요!
+              </span>
+            </div>
+          </div>
+
+          <!-- 오른쪽: 물결선 확인 문제 2개 -->
+          <div class="card question-card">
+            <div class="wave-quiz-header">
+              <h3>실험 확인 문제</h3>
+              <span class="sub-progress" id="wave-quiz-progress">0 / 2 완료</span>
+            </div>
+
+            <div class="wave-lock-notice" id="wave-lock-notice">
+              👆 먼저 왼쪽 그래프에서 <strong>‘~ 물결선 켜기’</strong> 버튼을 눌러 변화를 확인해 보세요!
+            </div>
+
+            <div class="wave-questions-wrap locked" id="wave-questions-wrap">
+              <!-- 확인 문제 1 -->
+              <div class="mini-quiz-block" id="wave-q1-block">
+                <p class="mini-q-title"><strong>Q1.</strong> 물결선을 사용하면 어떤 점이 가장 좋아지나요?</p>
+                <div class="choices-list compact" id="wave-q1-choices"></div>
+                <div class="feedback-box compact hidden" id="wave-q1-feedback"></div>
+              </div>
+
+              <!-- 확인 문제 2 -->
+              <div class="mini-quiz-block" id="wave-q2-block">
+                <p class="mini-q-title"><strong>Q2.</strong> 다음 중 <strong>물결선을 쓰면 좋은 자료</strong>는 어느 것인가요?</p>
+                <div class="choices-list compact" id="wave-q2-choices"></div>
+                <div class="feedback-box compact hidden" id="wave-q2-feedback"></div>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <div></div>
+              <button class="btn btn-primary hidden" id="wave-to-mission3-btn">미션 3(직접 그리기)로 가기 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 미션 3: 직접 그래프 만들어보기 ==================== -->
+      <section class="tab-panel" id="panel-mission3">
+        <div class="panel-header">
+          <div>
+            <span class="badge badge-green">미션 3</span>
+            <h2>표를 보고 직접 꺾은선그래프 그리기</h2>
+            <p class="panel-desc">아래 표의 값을 보고 모눈종이의 알맞은 자리를 톡! 눌러 점을 찍어 보세요.</p>
+          </div>
+          <div class="draw-tabs" id="draw-problem-tabs">
+            <button class="draw-tab active" data-draw-idx="0" id="draw-tab-0">실습 1: 기본 그래프</button>
+            <button class="draw-tab" data-draw-idx="1" id="draw-tab-1">실습 2: 물결선 그래프</button>
+          </div>
+        </div>
+
+        <div class="mission3-layout">
+          <!-- 상단/좌측: 주어진 자료 표 & 안내 -->
+          <div class="card data-panel">
+            <div class="draw-meta-row">
+              <span class="draw-badge" id="draw-problem-badge">실습 1 / 2</span>
+              <h3 id="draw-problem-title">날짜별 방울토마토 줄기의 키</h3>
+            </div>
+
+            <div class="data-table-wrap" id="draw-data-table"></div>
+
+            <div class="draw-instruction-box" id="draw-instruction-box"></div>
+
+            <!-- 실습 2 전용 물결선 활성화 버튼 -->
+            <div class="draw-wave-step hidden" id="draw-wave-step">
+              <p class="wave-step-prompt">자료가 모두 22℃~28℃ 사이에 있어요! 먼저 물결선을 넣어 눈금을 보기 좋게 바꿔 볼까요?</p>
+              <button class="btn btn-accent btn-large" id="draw-enable-wave-btn">~ 물결선 넣기 (0~20℃ 줄이기)</button>
+            </div>
+
+            <!-- 눈금 한 칸 크기 확인 퀴즈 -->
+            <div class="scale-check-box" id="draw-scale-check">
+              <span class="scale-check-label" id="scale-check-label">세로 눈금 한 칸은 몇 cm일까요?</span>
+              <div class="scale-options" id="scale-options"></div>
+            </div>
+
+            <div class="feedback-box hidden" id="draw-feedback"></div>
+
+            <div class="draw-actions">
+              <button class="btn btn-ghost" id="draw-reset-btn">🔄 점 모두 지우기</button>
+              <button class="btn btn-primary btn-large" id="draw-check-btn">✅ 정답 확인하기</button>
+              <button class="btn btn-success btn-large hidden" id="draw-next-btn">다음 실습으로 →</button>
+            </div>
+          </div>
+
+          <!-- 우측: 인터랙티브 모눈종이 SVG -->
+          <div class="card canvas-panel">
+            <div class="card-top-row">
+              <h3 id="draw-canvas-title">모눈종이 그래프</h3>
+              <span class="helper-chip" id="draw-progress-chip">찍은 점: 0 / 5</span>
+            </div>
+            <div class="svg-stage interactive-stage" id="draw-svg-stage"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 완료 확인 화면 ==================== -->
+      <section class="tab-panel" id="panel-complete">
+        <div class="complete-container">
+          <!-- 아직 미완료일 때 -->
+          <div class="card incomplete-card" id="incomplete-view">
+            <div class="status-big-icon">📋</div>
+            <h2>아직 남아 있는 미션이 있어요!</h2>
+            <p class="incomplete-desc">3가지 미션을 모두 완료하면 선생님께 보여드릴 수 있는 <strong>완료 도장</strong>이 나타나요.</p>
+            <div class="checklist-cards" id="incomplete-checklist"></div>
+          </div>
+
+          <!-- 모두 완료했을 때 (선생님 확인용 대형 화면) -->
+          <div class="card certificate-card hidden" id="certificate-view">
+            <div class="confetti-row" aria-hidden="true">🎉 ⭐ 🏆 ⭐ 🎉</div>
+            <div class="stamp-ring">
+              <div class="stamp-inner">
+                <span class="stamp-check">✓</span>
+                <span class="stamp-main">모두 완료!</span>
+                <span class="stamp-sub">참 잘했어요</span>
+              </div>
+            </div>
+
+            <h2 class="cert-title">꺾은선그래프 탐험 완료!</h2>
+            <p class="cert-subtitle">이 화면을 선생님께 보여주세요 🙋</p>
+
+            <div class="student-name-box">
+              <label for="student-name-input">이름 (선택):</label>
+              <input type="text" id="student-name-input" placeholder="예: 4학년 2반 김민준" maxlength="20" autocomplete="off" />
+            </div>
+
+            <div class="cert-summary-grid" id="cert-summary-grid"></div>
+
+            <div class="cert-footer">
+              <span class="cert-time" id="cert-time"></span>
+              <button class="btn btn-ghost" id="restart-all-btn">🔄 처음부터 다시 풀기</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="graph.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
